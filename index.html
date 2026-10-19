@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muzicki Repertoar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <h1>Muzicki Repertoar</h1>
+  <p id="count"></p>
+</header>
+<div class="panel" id="searchPanel" hidden>
+  <input id="q" type="search" placeholder="Pretraži naziv ili izvođača…" aria-label="Pretraga">
+</div>
+<div class="panel" id="setPanel" hidden>
+  <span class="lbl">Ritam</span>
+  <div class="chips" id="ritam"></div>
+</div>
+<nav class="tabs" id="vrsta"></nav>
+<main><div class="list" id="grid"></div></main>
+<footer class="bar">
+  <button id="nHome"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Početna</button>
+  <button id="nSearch"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pretraga</button>
+  <button id="nSet"><svg viewBox="0 0 24 24"><path d="M3 5h18v3H3zM3 10.5h18v3H3zM3 16h18v3H3z"/></svg>Ritam</button>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
