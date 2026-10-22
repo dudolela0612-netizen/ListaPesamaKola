@@ -62,7 +62,7 @@ const R=[
 ["Rumenka","Boban Prodanović","Dvojka","Kolo","gYrn180_tVg"],
 ["Kolubarski Vez","Taške","Dvojka","Kolo","KUxYu7nJJLw"],
 ["Čačak","Taške","Dvojka","Kolo","0y8AMwNMNt4"],
-["Sto me nisi budio","Ana Bekuta","Dvojka","Pesma","https://www.youtube.com/watch?v=yLJk2fCdXgE&list=RDyLJk2fCdXgE&start_radio=1"],
+["Sto me nisi budio","Ana Bekuta","Dvojka","Pesma","yLJk2fCdXgE"],
 ["Vlaško","MIKS","Dvojka","Kolo","9JF8SpKG0SY"]
 ].map(([n,i,r,v,id])=>({n,i,r,v,u:id[0]==="?"?"https://www.youtube.com/results?search_query="+id.slice(1):"https://www.youtube.com/watch?v="+id}))
  .sort((a,b)=>a.n.localeCompare(b.n,"sr"));
