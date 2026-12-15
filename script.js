@@ -63,6 +63,7 @@ const R=[
 ["Kolubarski Vez","Taške","Dvojka","Kolo","KUxYu7nJJLw"],
 ["Čačak","Taške","Dvojka","Kolo","0y8AMwNMNt4"],
 ["Sto me nisi budio","Ana Bekuta","Dvojka","Pesma","yLJk2fCdXgE"],
+["Crna zeno sa ocima plavim","Rumba","Pesma","1srwjh3k"],
 ["Vlaško","MIKS","Dvojka","Kolo","9JF8SpKG0SY"]
 ].map(([n,i,r,v,id])=>({n,i,r,v,u:id[0]==="?"?"https://www.youtube.com/results?search_query="+id.slice(1):"https://www.youtube.com/watch?v="+id}))
  .sort((a,b)=>a.n.localeCompare(b.n,"sr"));
