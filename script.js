@@ -1,4 +1,4 @@
-const R=[
+const BASE=[
 ["Oluja","Ana Bekuta","Rumba","Pesma","rLfkemZBT9E"],
 ["Mutivoda","Sanja Đorđević","Rumba","Pesma","6dFQZZzMI9U"],
 ["Pozdravi je","Miroslav Ilić","Dvojka","Pesma","ly1fouub9mI"],
@@ -65,33 +65,64 @@ const R=[
 ["Sto me nisi budio","Ana Bekuta","Dvojka","Pesma","yLJk2fCdXgE"],
 ["Crna ženo sa očima plavim","Hasan Dudić","Rumba","Pesma","1srwjh3k"],
 ["Vlaško","MIKS","Dvojka","Kolo","9JF8SpKG0SY"]
-].map(([n,i,r,v,id])=>({n,i,r,v,u:id[0]==="?"?"https://www.youtube.com/results?search_query="+id.slice(1):"https://www.youtube.com/watch?v="+id}))
- .sort((a,b)=>a.n.localeCompare(b.n,"sr"));
-let V="Sve",T="Sve",F=new Set();
-try{F=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
+];
+
+let customSongs=[];
+try{customSongs=JSON.parse(localStorage.getItem("customSongs")||"[]")}catch(e){}
+
+const toObj=([n,i,r,v,id])=>({
+  n,i,r,v,
+  u:id.startsWith("http")?id:(id[0]==="?"?"https://www.youtube.com/results?search_query="+encodeURIComponent(id.slice(1)):"https://www.youtube.com/watch?v="+id)
+});
+
+let R=[...BASE,...customSongs].map(toObj).sort((a,b)=>a.n.localeCompare(b.n,"sr"));
+let V="Sve",T="Sve";
 const $=id=>document.getElementById(id);
-const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const key=x=>x.n+"|"+x.i;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&","<":"<",">":">",'"':"""}[c]));
+
 function chips(el,vals,cur,set,cls){
   el.innerHTML="";
-  vals.forEach(([v,l])=>{const b=document.createElement("button");b.className=cls+(v===cur?" on":"");b.textContent=l;b.onclick=()=>{set(v);render()};el.appendChild(b)});
+  vals.forEach(([v,l])=>{
+    const b=document.createElement("button");
+    b.className=cls+(v===cur?" on":"");
+    b.textContent=l;
+    b.onclick=()=>{set(v);render()};
+    el.appendChild(b);
+  });
 }
+
 function render(){
   const q=$("q").value.trim().toLowerCase();
-  chips($("vrsta"),[["Sve","Sve"],["Pesma","Pesme"],["Kolo","Kola"],["Omiljene","♥ Omiljene"]],V,v=>V=v,"tab");
-  chips($("ritam"),["Sve",...new Set(R.map(x=>x.r))].map(v=>[v,v]),T,v=>T=v,"chip");
-  const L=R.filter(x=>(V==="Sve"||(V==="Omiljene"?F.has(key(x)):x.v===V))&&(T==="Sve"||x.r===T)&&(x.n+" "+x.i).toLowerCase().includes(q));
+  const ritmovi=[...new Set(R.map(x=>x.r))];
+  $("ritamList").innerHTML=ritmovi.map(r=>`<option value="${esc(r)}">`).join("");
+  chips($("vrsta"),[["Sve","Sve"],["Pesma","Pesme"],["Kolo","Kola"]],V,v=>V=v,"tab");
+  chips($("ritam"),["Sve",...ritmovi].map(v=>[v,v]),T,v=>T=v,"chip");
+  const L=R.filter(x=>(V==="Sve"||x.v===V)&&(T==="Sve"||x.r===T)&&(x.n+" "+x.i).toLowerCase().includes(q));
   $("count").textContent=L.length+" od "+R.length+" numera";
-  $("grid").innerHTML=L.length?L.map(x=>`<div class="card ${x.v==="Kolo"?"kolo":""}"><a class="play" href="${x.u}" target="_blank" rel="noopener" aria-label="Pusti ${esc(x.n)}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></a><div class="txt"><h2>${esc(x.n)}</h2><div class="by">${esc(x.i)}</div><div class="sub"><span>${x.v}</span><span>${x.r}</span></div></div><button class="fav ${F.has(key(x))?"on":""}" data-k="${esc(key(x))}" aria-label="Omiljena">${F.has(key(x))?"♥":"♡"}</button></div>`).join(""):'<div class="empty">Nema rezultata.</div>';
+  $("grid").innerHTML=L.length?L.map(x=>`<div class="card ${x.v==="Kolo"?"kolo":""}"><a class="play" href="${x.u}" target="_blank" rel="noopener" aria-label="Pusti ${esc(x.n)}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></a><div class="txt"><h2>${esc(x.n)}</h2><div class="by">${esc(x.i)}</div><div class="sub"><span>${esc(x.v)}</span><span>${esc(x.r)}</span></div></div></div>`).join(""):'<div class="empty">Nema rezultata.</div>';
 }
-$("grid").addEventListener("click",e=>{
-  const b=e.target.closest(".fav");if(!b)return;
-  const k=b.dataset.k;F.has(k)?F.delete(k):F.add(k);
-  try{localStorage.setItem("fav",JSON.stringify([...F]))}catch(err){}
+
+$("addForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("fNaziv").value.trim();
+  const i=$("fAutor").value.trim();
+  const v=$("fVrsta").value;
+  const r=$("fRitam").value.trim();
+  const yt=$("fYt").value.trim();
+  const id=yt?yt:"?"+(n+" "+i);
+  const entry=[n,i,r,v,id];
+  customSongs.push(entry);
+  try{localStorage.setItem("customSongs",JSON.stringify(customSongs))}catch(err){}
+  R.push(toObj(entry));
+  R.sort((a,b)=>a.n.localeCompare(b.n,"sr"));
+  e.target.reset();
+  $("addPanel").hidden=true;
   render();
 });
+
 $("q").addEventListener("input",render);
-$("nHome").onclick=()=>{V=T="Sve";$("q").value="";$("searchPanel").hidden=$("setPanel").hidden=true;render();window.scrollTo({top:0,behavior:"smooth"})};
-$("nSearch").onclick=()=>{const p=$("searchPanel");p.hidden=!p.hidden;if(!p.hidden)$("q").focus()};
-$("nSet").onclick=()=>{const p=$("setPanel");p.hidden=!p.hidden};
+$("nHome").onclick=()=>{V=T="Sve";$("q").value="";$("searchPanel").hidden=$("setPanel").hidden=$("addPanel").hidden=true;render();window.scrollTo({top:0,behavior:"smooth"})};
+$("nSearch").onclick=()=>{const p=$("searchPanel");p.hidden=!p.hidden;if(!p.hidden){$("setPanel").hidden=$("addPanel").hidden=true;$("q").focus()}};
+$("nAdd").onclick=()=>{const p=$("addPanel");p.hidden=!p.hidden;if(!p.hidden){$("searchPanel").hidden=$("setPanel").hidden=true;$("fNaziv").focus()}};
+$("nSet").onclick=()=>{const p=$("setPanel");p.hidden=!p.hidden;if(!p.hidden)$("searchPanel").hidden=$("addPanel").hidden=true};
 render();
