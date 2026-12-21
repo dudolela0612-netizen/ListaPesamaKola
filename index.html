@@ -19,11 +19,27 @@
   <span class="lbl">Ritam</span>
   <div class="chips" id="ritam"></div>
 </div>
+<div class="panel" id="addPanel" hidden>
+  <form id="addForm" class="add-form">
+    <span class="lbl">Dodaj novu numeru</span>
+    <input id="fNaziv" type="text" placeholder="Ime pesme ili kola" required>
+    <input id="fAutor" type="text" placeholder="Autor / izvođač" required>
+    <select id="fVrsta" required aria-label="Vrsta">
+      <option value="Pesma">Pesma</option>
+      <option value="Kolo">Kolo</option>
+    </select>
+    <input id="fRitam" type="text" list="ritamList" placeholder="Ritam (npr. Rumba, Dvojka, Begin, 7/8)" required>
+    <datalist id="ritamList"></datalist>
+    <input id="fYt" type="text" placeholder="YouTube link ili ID (opciono)">
+    <button type="submit" class="add-btn">Dodaj na repertoar</button>
+  </form>
+</div>
 <nav class="tabs" id="vrsta"></nav>
 <main><div class="list" id="grid"></div></main>
 <footer class="bar">
   <button id="nHome"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Početna</button>
   <button id="nSearch"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Pretraga</button>
+  <button id="nAdd"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Dodaj</button>
   <button id="nSet"><svg viewBox="0 0 24 24"><path d="M3 5h18v3H3zM3 10.5h18v3H3zM3 16h18v3H3z"/></svg>Ritam</button>
 </footer>
 <script src="script.js"></script>
